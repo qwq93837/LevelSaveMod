@@ -1,0 +1,138 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>LevelSaveMod</AssemblyName>
+    <!-- ★ 对外版本号（唯一需要手改的地方）：大版本.次版本.小版本.补丁
+         大版本 = 不兼容/大改（存档格式变、需要重开新档）
+         次版本 = 成体系的功能块（例如"确定性回放"整块上线）
+         小版本 = 正常功能推进（新能力、新面板、新支持）
+         补丁   = 只修当前版本的问题，修完 +1
+         git 提交数不再出现在对外版本号里，只写进 ProductVersion（形如 0.0.1.0+git200）供追溯。
+         改这里用 _工具/版本号.py bump patch|feature|minor|major，别手抠。 -->
+    <SemVer>0.0.1.1</SemVer>
+    <Version>$(SemVer)</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <NoWarn>CS0168;CS0219;CS0618;CS8632</NoWarn>
+  </PropertyGroup>
+
+  <!-- 游戏目录：不在库里写死。构建时传 -p:GameDir="...\Minimalist Tower Defense"，
+       或先设环境变量 MTD_GAME_DIR 再直接 dotnet build -c Release。 -->
+  <PropertyGroup>
+    <GameDir Condition="'$(GameDir)' == '' and '$(MTD_GAME_DIR)' != ''">$(MTD_GAME_DIR)</GameDir>
+  </PropertyGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(GameDir)' == ''"
+           Text="没指定游戏目录：dotnet build -c Release -p:GameDir=&quot;...\Minimalist Tower Defense&quot;（或设环境变量 MTD_GAME_DIR）" />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDir)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\UnityEngine.Physics2DModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\UnityEngine.ParticleSystemModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\UnityEngine.AnimationModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\UnityEngine.ScreenCaptureModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TilemapModule">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\UnityEngine.TilemapModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.GridModule">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\UnityEngine.GridModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\UnityEngine.AssetBundleModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="DOTween">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\DOTween.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="DamageNumbersPro">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\DamageNumbersPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(GameDir)\Minimalist Tower Defense_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- 版本号：0.0.1.0 起手工冻结（首个稳定版）；git 提交数仍写进 InformationalVersion 供追溯。
+       之前的方案是 0.0.0.<git 提交数>（每次提交自动 +1）。 -->
+  <Target Name="GitVersion" BeforeTargets="BeforeCompile;CoreCompile">
+    <Exec Command="git rev-list --count HEAD" ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_GitCountRaw" />
+    </Exec>
+    <PropertyGroup>
+      <!-- 没有 git（比如下载 zip 源码）时退回 0，不要让构建挂掉 -->
+      <GitCount>0</GitCount>
+      <GitCount Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(_GitCountRaw.Trim())', '^[0-9]+$'))">$(_GitCountRaw.Trim())</GitCount>
+      <BuildVersion>$(SemVer)</BuildVersion>
+      <Version>$(BuildVersion)</Version>
+      <FileVersion>$(BuildVersion)</FileVersion>
+      <InformationalVersion>$(BuildVersion)+git$(GitCount)</InformationalVersion>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(IntermediateOutputPath)BuildVersion.g.cs" Overwrite="true"
+                      Lines="internal static class BuildVersion { public const string Version = %22$(BuildVersion)%22%3B public const int Build = $(GitCount)%3B public const string Full = %22$(BuildVersion)+git$(GitCount)%22%3B }" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)BuildVersion.g.cs" />
+    </ItemGroup>
+  </Target>
+
+</Project>
