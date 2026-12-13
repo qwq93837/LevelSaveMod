@@ -1,9 +1,11 @@
 # LevelSaveMod — 关卡即时存档（Minimalist Tower Defense）
 
+> 仓库：<https://github.com/qwq93837/LevelSaveMod> ｜ 下载现成版本：[Releases](https://github.com/qwq93837/LevelSaveMod/releases/latest)
+
 按一下键，把**当前关卡的全部战斗状态**拍下来；再按一下，把那一刻原样恢复。
 它不是"重开关卡"，而是**关卡中途存档**（类似模拟器即时存档）。
 
-- 版本：`0.0.1.0` 四段式（大.次.小.补丁），唯一来源是 `LevelSaveMod.csproj` 的 `<SemVer>`；`git rev-list --count HEAD` 只写进 `ProductVersion`（形如 `0.0.1.0+git203`）供追溯，玩家看不到。规则见 `文档/版本号规则.md`，改版用 `python D:/项目/_工具/版本号.py bump patch`
+- 版本：`0.0.1.0` 四段式（大.次.小.补丁），唯一来源是 `LevelSaveMod.csproj` 的 `<SemVer>`；`git rev-list --count HEAD` 只写进 `ProductVersion`（形如 `0.0.1.0+git203`）供追溯，玩家看不到。规则见 `文档/版本号规则.md`，改版由内部工具 `版本号.py bump patch` 完成
 - 插件 GUID：`mtd.qwq93837.levelsave`（配置文件同名，**发布后不可再改**）
 - 目标游戏：Minimalist Tower Defense（Unity 2021.3 / Mono / BepInEx 5）
 - 依赖：BepInEx 5.x + Harmony（游戏自带）
@@ -12,6 +14,10 @@
 ---
 
 ## 一、安装
+
+不想自己编译：到 [Releases](https://github.com/qwq93837/LevelSaveMod/releases/latest) 下载 `LevelSaveMod_<版本>.zip`，解压后把 `LevelSaveMod.dll` 放进 `BepInEx\plugins\`（包里的 `INSTALL.txt` 是同一份说明）。
+
+手动安装：
 
 1. 把 `LevelSaveMod.dll` 放进 `<游戏目录>\BepInEx\plugins\`
 2. 重启游戏。启动日志应出现：
@@ -159,9 +165,15 @@ LevelSaveMod/
 └── Patches/                     Harmony 补丁
 ```
 
-编译：
+编译（仓库里不写死游戏目录，构建时给）：
 
 ```powershell
-dotnet build -c Release
+dotnet build -c Release -p:GameDir="<游戏目录>"
 Copy-Item .\bin\Release\netstandard2.1\LevelSaveMod.dll "<游戏目录>\BepInEx\plugins\" -Force
 ```
+
+不想每次带参数，就设一次环境变量 `MTD_GAME_DIR=<游戏目录>`，之后直接 `dotnet build -c Release`。没指定时构建会报错停下，不会产出路径错误的 DLL。
+
+## 十一、许可证
+
+MIT，见 `LICENSE`。

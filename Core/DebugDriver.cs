@@ -4511,7 +4511,7 @@ case "无敌":   return GodMode(st);
         static string VisDir()
         {
             if (_visDir != null) return _visDir;
-            _visDir = "D:/项目/_测试输出/视觉对比";
+            _visDir = "_测试输出/视觉对比";
             try { System.IO.Directory.CreateDirectory(_visDir); } catch { }
             return _visDir;
         }
