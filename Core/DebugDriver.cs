@@ -372,8 +372,6 @@ namespace LevelSaveMod.Core
         static float _burstT0;
         static bool _burstJpg = true;      // JPEG 编码比 PNG 快一个数量级，帧率才上得去
         static int _burstQuality = 90;
-        static RenderTexture _burstRT;      // 缩小分辨率直接抓进 RT：1080p 每帧要 39ms，缩到 720p 才够 50fps
-        static int _burstW, _burstH;
         // 这个 Unity 版本没有 CaptureIntoRenderTexture，同步抓一帧要 ~39ms（≈25fps）。
         // 异步模式改用 ScreenCapture.CaptureScreenshot(路径)：读回和编码在渲染线程做，主线程不被卡住。
         static bool _burstAsync;
@@ -1126,11 +1124,8 @@ case "无敌":   return GodMode(st);
 
         // 通用：按类型名调一个静态方法（可选读回几个静态属性的值）。地图包这类"必须在界面上选"的东西，
         // 用它在游戏内直接替你把选择做掉，不碰鼠标。
-        static bool _invoked;
-
         static bool InvokeStatic(JObject st)
         {
-            _invoked = false;
             var typeN = S(st, "类型"); var methodN = S(st, "方法"); var arg = S(st, "参数");
             if (string.IsNullOrEmpty(typeN) || string.IsNullOrEmpty(methodN)) { 记("  !! 调用静态：要给 类型= 方法="); return true; }
             foreach (var asm in System.AppDomain.CurrentDomain.GetAssemblies())
@@ -1184,7 +1179,6 @@ case "无敌":   return GodMode(st);
                     string argText = st["参数"] is JArray ? string.Join("|", (st["参数"] as JArray).Select(x => x == null ? "" : x.ToString())) : (arg ?? "");
                     记("  [调用静态] " + typeN + "." + methodN + "(" + argText + ") → "
                         + (ret == null ? "null" : ret.ToString().Replace("\r", " ").Replace("\n", " / ")));
-                    _invoked = true;
                     foreach (var pn in new[] { "HasSelectedMapMod", "IsBundleLoaded" })
                     {
                         var pr = t.GetProperty(pn, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);

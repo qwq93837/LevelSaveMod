@@ -70,7 +70,7 @@ namespace LevelSaveMod.UI
         readonly HashSet<int> _selSlots = new HashSet<int>();
         int _dragAnchor = -1;
         bool _dragging;
-        Image _chipBatch, _chkAll, _chkAllMark;
+        Image _chipBatch, _chkAll;
         Image _chkFilterAll;
         TextMeshProUGUI _filterMark;
         float _nextMoveAt;
@@ -1455,7 +1455,6 @@ namespace LevelSaveMod.UI
 
         /// <summary>行还在分批建的时候先把"收尾"也排上，等行建齐再执行。</summary>
         List<int> _finishPending;
-        int _finishSel = -1;
         void FinishRefreshDeferred(List<int> visible) { _finishPending = visible; }
 
         void TickBuild()
@@ -2181,7 +2180,6 @@ namespace LevelSaveMod.UI
             try { UpdateScrollAnim(); } catch { }
         }
 
-        float _scrollDbgAt, _luAt;
         /// <summary>
         /// 滚动动画：方向键移动时把视图"滑"过去，而不是瞬间跳。
         /// 用户自己滚轮/拖动时立刻放弃动画目标，绝不跟用户抢。

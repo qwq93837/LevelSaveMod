@@ -14,7 +14,7 @@ namespace LevelSaveMod.Core
         // Unity 对象的 == 被重载过，必须用引用比较
         class RefComparer : IEqualityComparer<Object>
         {
-            public new bool Equals(Object a, Object b) => ReferenceEquals(a, b);
+            public bool Equals(Object a, Object b) => ReferenceEquals(a, b);
             public int GetHashCode(Object o) => RuntimeHelpers.GetHashCode(o);
         }
 
