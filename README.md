@@ -159,9 +159,13 @@ LevelSaveMod/
 └── Patches/                     Harmony 补丁
 ```
 
-编译：
+编译（引用程序集来自游戏本体，仓库里不含任何游戏 DLL）：
 
 ```powershell
-dotnet build -c Release
+dotnet build -c Release -p:GameDir="<游戏目录>"
 Copy-Item .\bin\Release\netstandard2.1\LevelSaveMod.dll "<游戏目录>\BepInEx\plugins\" -Force
 ```
+
+`GameDir` 指向游戏安装目录（其中要有 `BepInEx\core` 与 `Minimalist Tower Defense_Data\Managed`）；也可以先设环境变量 `MTD_GAME_DIR`，再直接 `dotnet build -c Release`。没指定时会直接报错提示，不会去猜路径。
+
+许可证：MIT，见 `LICENSE`。
