@@ -29,7 +29,7 @@ namespace LevelSaveMod.Core
 
         /// <summary>
         /// 存档结束后把"对象 → ID"两张表丢掉。它们持有整关的塔/敌/弹/Transform 引用，
-        /// 存档后一直挂着就等于把上一关的对象拖过场景卸载 —— 实测装了塔配置编辑器的实例里，
+        /// 存档后一直挂着就等于把上一关的对象拖过场景卸载 —— 实测装了某个第三方 mod 的实例里，
         /// 存过一次档、之后再重载关卡就会 0xC0000005。存档已经写完，这两张表没有用处。
         /// </summary>
         internal static bool ReleaseAfterSave = true;

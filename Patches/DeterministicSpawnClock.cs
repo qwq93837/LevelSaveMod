@@ -28,7 +28,7 @@ namespace LevelSaveMod.Patches
         static int _fired;
         static double _quantStep = 0.02;
         /// <summary>存档时冷却≈0（正好卡在"该刷了"那一拍）时，第一帧别抢——让游戏自己刷这一次，
-        /// 否则会连着刷两波（cris 报的"读档刷兵双倍"就是这个）。</summary>
+        /// 否则会连着刷两波（玩家反馈的"读档刷兵双倍"就是这个）。</summary>
         static bool _skipFirstFrame;
 
         internal static bool Armed => _nextWaveAt >= 0;
@@ -40,8 +40,8 @@ namespace LevelSaveMod.Patches
             catch { }
         }
 
-        /// <summary>自定义地图（MapMod）里不接管：那张地图自己就 patch 了 SpawnEnemyUpdate
-        /// （如 SilverWhiteJourneyMapPack 的 SpawnPointStopRules），我们再压 waveCooldown 会和它打架。</summary>
+        /// <summary>自定义地图（地图 mod）里不接管：那张地图自己就 patch 了 SpawnEnemyUpdate
+        /// （有的地图 mod 自己接管了刷怪逻辑），我们再压 waveCooldown 会和它打架。</summary>
         static bool IsModLevel()
         {
             try { return Core.MapModProbe.IsLiveLevelFromMapMod(); } catch { return false; }
@@ -49,7 +49,7 @@ namespace LevelSaveMod.Patches
 
         /// <summary>读档收尾调用：按"存档秒 + 存档冷却"算出下一波绝对时刻（量化到物理步长网格）。</summary>
         /// <summary>总开关（Advanced/DeterministicSpawnClock，默认关）。默认关的理由：接管会改变
-        /// "第一波什么时候刷"，cris 报过"读档刷兵更多"；在没彻底证明它与原版刷怪逐波一致前，不能默认开。</summary>
+        /// "第一波什么时候刷"，玩家反馈过"读档刷兵更多"；在没彻底证明它与原版刷怪逐波一致前，不能默认开。</summary>
         internal static bool Enabled;
 
         internal static void Arm(float savedSecond, float savedCooldown)
@@ -61,7 +61,7 @@ namespace LevelSaveMod.Patches
             }
             if (IsModLevel() && !Core.DeterministicReplay.ForceOnModLevels)
             {
-                ModLog.I("[刷怪时钟] 自定义地图（MapMod）⇒ 不接管刷怪（兼容优先；Advanced/DeterministicOnModMaps 可强制）");
+                ModLog.I("[刷怪时钟] 自定义地图 ⇒ 不接管刷怪（兼容优先；Advanced/DeterministicOnModMaps 可强制）");
                 return;
             }
             _quantStep = UnityEngine.Time.fixedDeltaTime > 0f ? UnityEngine.Time.fixedDeltaTime : 0.02f;

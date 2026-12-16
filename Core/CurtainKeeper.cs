@@ -26,7 +26,7 @@ namespace LevelSaveMod.Core
 
         /// <summary>黑幕期间是否丢掉一次性音效（配置 Advanced/CurtainMuteEffects，默认开）。
         /// 读档是重建：游戏会在还原过程中给塔补升级/建造音效，那时画面还全黑，
-        /// 玩家听到的就是「黑幕里冒出一声塔升级音」（cris 说的"上本的声音"）。</summary>
+        /// 玩家听到的就是「黑幕里冒出一声塔升级音」（玩家说的"上本的声音"）。</summary>
         internal static bool BlockSfxDuringCurtain = true;
         static int _blockedSfx;
         static float _blockedLogAt = -1f;
@@ -77,7 +77,7 @@ namespace LevelSaveMod.Core
             // ★ 配置里没开"读档静音"就一根手指都别碰主音量。
             //   以前这里没有这道闸，Tick 在"等淡出/保持"期间无条件 SetVolume(0)，
             //   而 _prevVolume 只有在 MuteAudio=true 时才记 —— 于是主音量被压到 0 之后永远没人恢复，
-            //   玩家听到的就是「音乐音效全没了、相当于完全静音」（cris 报的那条）。
+            //   玩家听到的就是「音乐音效全没了、相当于完全静音」（玩家反馈的那条）。
             if (!MuteAudio) return;
             var p = VolProp;
             if (p == null) return;

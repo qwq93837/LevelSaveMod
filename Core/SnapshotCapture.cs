@@ -147,7 +147,7 @@ namespace LevelSaveMod.Core
                         Volume = ToF(Prop(src, "volume")),
                         Loop = Prop(src, "loop") is bool lp ? lp : true,
                         // ★ 以前这里写的是「isPlaying 且音量>0.02 才算在放」，把「在播但音量被淡到 0」记成了没在放。
-                        //   后果：读档时走"静音不动"分支 ⇒ 关卡音乐再也不回来（cris：战斗中读档音乐没了）。
+                        //   后果：读档时走"静音不动"分支 ⇒ 关卡音乐再也不回来（玩家：战斗中读档音乐没了）。
                         //   现在如实记 isPlaying，音量另存原值；要不要出声由还原阶段决定（见 RestoreAudioLate）。
                         Playing = Prop(src, "isPlaying") is bool pl && pl,
                     });
@@ -435,11 +435,11 @@ namespace LevelSaveMod.Core
             //   排序后存档内容可复现，幂等比对才有意义。
             // ★ 不能按 TowerActiveState.Death 裁人：清场（ClearAll）会删掉**所有**非太阳塔，
             //   而还原只建存档里的那些 ⇒ 不对称就凭空少塔。实测 DebugLevelGroup 里少了一座
-            //   FrostNovaTower：场上 20 座 → 存档 18 座 → 还原 19 座，塔数永远对不上。
+            //   某种塔：场上 20 座 → 存档 18 座 → 还原 19 座，塔数永远对不上。
             //   状态只是普通字段，原样存、原样还原即可。
             // 太阳塔单独存一份给"太阳塔字段"用，其余塔全部按普通塔存 ——
             // 只按实例排除那一个，不按类型排除：mod 常拿 SunTower 当基类/占位符
-            // （灰白里程的 MiniSunTower 占位塔就是 SunTower），按类型一刀切会把它们整个漏掉。
+            // （有些 mod 的占位塔就是太阳塔），按类型一刀切会把它们整个漏掉。
             // 太阳塔也按普通塔存进 Towers（它同样有等级/血量/buff，漏掉就是"读档后少一座塔"），
             // 另外单独再存一份 snap.SunTower 给太阳塔专用字段用。重复存没关系：
             // 还原时先按 Towers 建齐，再按位置认领，最后把多余的清掉。
@@ -507,7 +507,7 @@ namespace LevelSaveMod.Core
                 snap.Towers.Add(inst);
             }
 
-            // 别的 mod 挂在塔上的自定义数据（塔配置编辑器的升级历史等）：不在 Tower 的字段链上，单独存
+            // 别的 mod 挂在塔上的自定义数据（某个第三方 mod 的升级历史等）：不在 Tower 的字段链上，单独存
             try { ModTowerDataIO.Capture(snap); } catch (System.Exception e) { ModLog.W("[mod塔数据] 采集异常 " + e.GetType().Name + " " + e.Message); }
 
             ModLog.I($"[Capture] 塔={snap.Towers.Count} 太阳塔={(snap.SunTower == null ? 0 : 1)}"

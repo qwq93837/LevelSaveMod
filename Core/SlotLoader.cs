@@ -279,7 +279,7 @@ namespace LevelSaveMod.Core
                     }
                     if (now < _deadline) return;   // 地图还在加载，继续等
                     // 到这里就是"地图场景已经加载完，但存档要的那个关卡组不存在" ——最常见的成因是
-                    // 存档用了加地图的 mod（MapMod / 大型综合 mod）而这次没装。明确说清楚，别让人以为是坏档。
+                    // 存档用了加地图的 mod（地图 mod / 大型综合 mod）而这次没装。明确说清楚，别让人以为是坏档。
                     // 点名：存档时在、现在不在了的 mod 文件（任意地图 mod 都适用，不依赖 .mapmod 格式）
                     string goneNames = "";
                     try
@@ -332,7 +332,7 @@ namespace LevelSaveMod.Core
                     Cancel("关卡索引越界（存档 " + _pending.LevelIndex + "，组内 " + g.levelDatas.Length + " 关）");
                     return;
                 }
-                // 关卡刚卸载、地图场景还在异步切换时就重载，装了塔配置编辑器的实例会原生崩溃（实测 3/3）；
+                // 关卡刚卸载、地图场景还在异步切换时就重载，装了某个第三方 mod 的实例会原生崩溃（实测 3/3）；
                 // 留一点空档让它把自己的东西收干净。
                 if (ReloadCooldown > 0f && _leftLevelAt > 0f && now < _leftLevelAt + ReloadCooldown)
                 {
@@ -343,7 +343,7 @@ namespace LevelSaveMod.Core
                 ModLog.I("[读档] 载入关卡 " + g.name + "#" + idx + "（" + g.levelDatas[idx].name + "）");
                 // 用静默版替换 gm.LoadLevel：同一套流程，去掉关卡名/章节/任务三种播报和 7 秒等待
                 // 走游戏自己的 LoadLevel，只把它内部的"给玩家看的动画时长"拨快到最短：
-                // 自己重写一份载入流程（当年为了省 7 秒）在装了塔配置编辑器的实例里会原生崩溃，
+                // 自己重写一份载入流程（当年为了省 7 秒）在装了某个第三方 mod 的实例里会原生崩溃，
                 // 而游戏原版流程不会 —— 差别不在这 7 秒，重写成什么样都对不上，所以别再自己拼一遍。
                 _fastAnimeBackup = _useFastAnime(gm);
                 _quietDone = false;
@@ -537,7 +537,7 @@ namespace LevelSaveMod.Core
             try { SnapshotRestore.RestoreTowerLocks(_revealedSnap); }
             catch (System.Exception e) { ModLog.W("[读档] 接锁定目标失败: " + e.GetType().Name + " " + e.Message); }
             // 塔定下来之后重建占用表：CanBuild 的最后一个条件就是这张表，不重建的话
-            // "看着有塔的格子"照样能建（cris 报的那条）。
+            // "看着有塔的格子"照样能建（玩家反馈的那条）。
             try { SnapshotRestore.RebuildTowerOccupancy("塔对账后"); }
             catch (System.Exception e) { ModLog.W("[占用] 重建失败: " + e.GetType().Name + " " + e.Message); }
             // 倍速跟着人走：重载关卡时游戏自己会 ResetData 把时间缩放拨回 1，
@@ -586,7 +586,7 @@ namespace LevelSaveMod.Core
                 try { UISnapshot.RestoreNodes(_revealedSnap.UINodes); } catch (System.Exception e) { ModLog.W("[读档] 面板补摆失败: " + e.Message); }
                 try { UISnapshot.ApplyBroadcasts(_revealedSnap.Broadcasts); } catch (System.Exception e) { ModLog.W("[读档] 字幕补摆失败: " + e.Message); }
         // 揭幕前再回填一次静态状态：关卡自己的 ScanMap/Reset 在载入过程中会清掉一批静态容器
-        // （天蓝矿的产量余数 ProductionRemainders 就是这么被清空的，804 项还原成功但读出来是 0 项）。
+        // （某个 mod 的产量余数就是这么被清空的，804 项还原成功但读出来是 0 项）。
         if (_revealedSnap != null && _revealedSnap.StaticFields != null && _revealedSnap.StaticFields.Count > 0)
         {
             try
@@ -611,8 +611,8 @@ namespace LevelSaveMod.Core
             catch (System.Exception e) { ModLog.W("[读档] 随机数收尾回填失败: " + e.Message); }
         }
 
-        // mod 挂在塔上的自定义数据也要再回填一次：塔配置编辑器会在塔生成/面板初始化时
-        // 重建自己的 塔自定义数据类，我们第一次写进去的升级历史会被它盖掉（实测：写了 21/22 条，读出来 0 条）。
+        // mod 挂在塔上的自定义数据也要再回填一次：某个第三方 mod 会在塔生成/面板初始化时
+        // 重建自己的 某个自定义数据类，我们第一次写进去的升级历史会被它盖掉（实测：写了 21/22 条，读出来 0 条）。
         if (_revealedSnap != null && _revealedSnap.ModTowerData != null && _revealedSnap.ModTowerData.Count > 0)
         {
             try
@@ -707,7 +707,7 @@ namespace LevelSaveMod.Core
             if (OptForcePrepare && lsm != null) lsm.CurrentLevelState = LevelState.Preparation;
             // 状态和倍速必须自洽：**准备态就是停表的**（游戏自己的准备阶段 timeScale=0，
             // 玩家按「开始游戏」才走）。否则时间会一路跑到黄昏，关卡把"作战开始"的事件链跑掉，
-            // 表现就是 cris 报的「时间走到黄昏相当于开战了 / 什么操作都做不了」。
+            // 表现就是 玩家反馈的「时间走到黄昏相当于开战了 / 什么操作都做不了」。
             bool finalPrepare = lsm != null && lsm.CurrentLevelState == LevelState.Preparation;
             bool stop = _pausedAtSave || OptForcePause || OptForcePrepare || finalPrepare;
             // ★ 关键：走游戏自己的「显示全部 HUD」入口。
@@ -734,7 +734,7 @@ namespace LevelSaveMod.Core
             if (finalPrepare)
             {
                 // 准备态必须把「开始游戏 / 选塔」这颗按钮重新摆出来，否则玩家看着是准备阶段却点不动
-                // （cris 报的"什么操作都做不了"）。
+                // （玩家反馈的"什么操作都做不了"）。
                 try
                 {
                     var pp = UnityEngine.Object.FindObjectOfType<PreparePanelController>();
@@ -808,7 +808,7 @@ namespace LevelSaveMod.Core
         _revealedSnap = null;
         // 幕布再多盖 1.6 秒：读档后游戏会把时间条的特殊进度条拉满一瞬（实测 +1s 时 特殊=1.00、+3s 才回 0），
             // 这段"闪一下全黄"正好落在幕布后面，玩家看不到。
-            // 别的 mod（塔配置编辑器）在这里重放它们写进 TowerData_SO 的配置：
+            // 别的 mod 在这里重放它们写进 TowerData_SO 的配置：
             // 我们上面恢复字段会盖掉它们的值，放在这里就盖在最后、又还在幕布后面。
             // 老存档可能在「通关结算中」存过：那种档读回来状态一定不一致（敌人无敌/清场标记/时间条全黄）。
             // 现在存档端已经拒绝这种时刻，这里只负责把老档说清楚，别让人以为是随机 bug。

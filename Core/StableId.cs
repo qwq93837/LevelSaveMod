@@ -10,14 +10,14 @@ namespace LevelSaveMod.Core
     /// 口径（用户指定）：章节名 + 关卡名 + asset + 类型全名；实际实现再加一段"语义ID"。
     ///   键 = 章节 ⟂ 关卡 ⟂ asset ⟂ 类型(程序集|全名) ⟂ 语义ID
     ///
-    /// 为什么这么定（依据：MOKON-GUI适配手法.md）：
-    ///  · 章节/关卡：MapMod 的 LevelDataGroup_SO 就用 levelChapterNameText + levelNameKey 定身份，
+    /// 为什么这么定：
+    ///  · 章节/关卡：地图 mod 的 LevelDataGroup_SO 就用 levelChapterNameText + levelNameKey 定身份，
     ///    游戏与 mod 共用这一套 ⇒ 是我们能拿到的最稳的一层。
     ///  · asset：同名的"塔.prefab"可能来自不同 bundle（两个 mod 各带一个），只按名字必然串号。
     ///  · 类型(程序集|全名)：不同程序集可以定义同名类型，只记 FullName 不够
     ///    （现状 ComponentSnap.TypeName 就只存了 FullName）。
     ///  · 语义ID：塔用 towerData.towerName、敌用 enemyData.enemyType、关卡用 levelNameKey ——
-    ///    这些是**游戏自己的键**，不是资源名；MOKON-GUI 靠的正是"认游戏自己的结构"。
+    ///    这些是**游戏自己的键**，不是资源名；稳定键靠的正是"认游戏自己的结构"。
     ///
     /// 两种形态：
     ///  · Of(o)      —— 含章节/关卡，用于"关卡内的对象身份"（场景对象、稳定键落盘）
@@ -53,7 +53,7 @@ namespace LevelSaveMod.Core
             {
                 var g = CurGroup();
                 if (g == null) return None;
-                // 优先级：MapMod 的 levelNameKey > 关卡资源名（LevelData_SO.name，实测分支关卡就靠它）
+                // 优先级：地图 mod 的 levelNameKey > 关卡资源名（LevelData_SO.name，实测分支关卡就靠它）
                 //        > 组资源名 > 组显示名
                 try { if (!string.IsNullOrEmpty(g.levelNameKey)) return Clean(g.levelNameKey); } catch { }
                 try
@@ -81,7 +81,7 @@ namespace LevelSaveMod.Core
         /// <summary>关卡切换 / 新 bundle 载入后调用，下一次取值重建索引。</summary>
         public static void InvalidateAssetIndex() { _assetOf = null; }
 
-        /// <summary>单个 bundle 允许扫描的资产上限：塔配置编辑器 78 MB 那种包直接跳过，
+        /// <summary>单个 bundle 允许扫描的资产上限：某个第三方 mod 78 MB 那种包直接跳过，
         /// 不能为了身份键把内存打爆（§0.6 的教训）。</summary>
         const int MaxAssetsPerBundle = 4000;
 

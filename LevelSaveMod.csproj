@@ -9,7 +9,7 @@
          小版本 = 正常功能推进（新能力、新面板、新支持）
          补丁   = 只修当前版本的问题，修完 +1
          git 提交数不再出现在对外版本号里，只写进 ProductVersion（形如 0.0.1.0+git200）供追溯。
-         改这里用 _工具/版本号.py bump patch|feature|minor|major，别手抠。 -->
+         改这里用版本号工具 bump patch|feature|minor|major，别手抠。 -->
     <SemVer>0.0.1.1</SemVer>
     <Version>$(SemVer)</Version>
     <LangVersion>latest</LangVersion>

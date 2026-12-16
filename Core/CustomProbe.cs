@@ -52,7 +52,7 @@ namespace LevelSaveMod.Core
                 sb.AppendLine("· 程序集 " + an + " 命中类型 " + hits.Length);
                 foreach (var t in hits)
                 {
-                    // mod 类型可能引用本版本里不存在的类型（实测灰白里程引用了 EnemyVisual），
+                    // mod 类型可能引用本版本里不存在的类型（实测某个大型 mod 引用了某个类型），
                     // 反射任何一步都可能抛 TypeLoadException，必须逐个兜住，否则整份扫描全废。
                     try
                     {

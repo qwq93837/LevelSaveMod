@@ -35,7 +35,7 @@ namespace LevelSaveMod.Core
         public int LevelIndex = -1;
         /// <summary>关卡数据资源名（LevelData_SO.name），索引对不上时的兜底。</summary>
         public string LevelDataKey;
-        /// <summary>这一关是哪张 .mapmod 提供的（存档那一刻问 MapMod 得到的文件名）；原版关卡为空。
+        /// <summary>这一关是哪张 .mapmod 提供的（存档那一刻问地图 mod 得到的文件名）；原版关卡为空。
         /// 只在"记了来源、那张文件却不在了"时才判缺 mod —— 不靠关卡组解析猜。</summary>
         public string MapMod;
 
@@ -125,10 +125,10 @@ namespace LevelSaveMod.Core
         /// <summary>挂在 Managers 根下的 mod 组件（管理器旁表），不随塔/敌人/子弹走。</summary>
         public System.Collections.Generic.List<ManagerStateIO.ManagerCompSnap> ModManagers;
 
-        /// <summary>既不挂在塔上、也不在 Managers/ 下的 mod 组件（天蓝矿 AzureMineRuntime 的 _amount 就在这）。</summary>
+        /// <summary>既不挂在塔上、也不在 Managers/ 下的 mod 组件（资源计数组件的 _amount 就在这）。</summary>
         public System.Collections.Generic.List<SceneModStateIO.SceneModSnap> SceneMods = new();
 
-        /// <summary>mod 程序集里的静态标量（天蓝矿 AzureMineRuntime._amount 就在这）。</summary>
+        /// <summary>mod 程序集里的静态标量（资源计数组件的 _amount 就在这）。</summary>
         public System.Collections.Generic.List<StaticModStateIO.StaticFieldSnap> StaticFields = new();
 
         public int Money, Rock, TechLevel, KillCount;
@@ -207,7 +207,7 @@ namespace LevelSaveMod.Core
         /// <summary>场景里"预先存在"的对象（路径点 / 出生点），用于读档时把 ID 绑回原对象。</summary>
         public List<SceneObjRef> SceneObjects = new();
 
-        /// <summary>别的 mod 挂在塔上的"自定义数据"（塔配置编辑器的 塔自定义数据类：升级历史等）。
+        /// <summary>别的 mod 挂在塔上的"自定义数据"（某个第三方 mod 的 某个自定义数据类：升级历史等）。
         /// 它不在 Tower 的成员链上，而是在 mod 自己以 Tower 为键的静态缓存里，所以只能单独存，
         /// 并且按「预制体名 + 位置」在重建的塔上找回来。</summary>
         public List<ModTowerDataSnap> ModTowerData = new();

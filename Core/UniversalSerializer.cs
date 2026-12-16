@@ -414,7 +414,7 @@ namespace LevelSaveMod.Core
         /// <summary>
         /// 按"类型 + 资源名"把预制体 / ScriptableObject 找回来。找不到返回 null。
         /// 有稳定身份键（stableKey）时先用它：键 = asset+类型+语义ID+名字，
-        /// 不再依赖"全场景同名"这种会串号的口径（见 _工作台 MOKON-GUI适配手法.md 第 4 节）。
+        /// 不再依赖"全场景同名"这种会串号的口径。
         /// </summary>
         public static UnityEngine.Object ResolveUnityRef(Type t, string objName, string stableKey = null)
         {

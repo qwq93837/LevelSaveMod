@@ -7,8 +7,8 @@ namespace LevelSaveMod.Core
 {
     /// <summary>
     /// 场景里"既不是塔/敌人/子弹，也不在 Managers/ 下"的 mod 组件。
-    /// 典型：MapPack 的 AzureMineRuntime —— 天蓝矿计数就写在它的 _amount 上，UI 那个数字就是它，
-    /// 灰白里程的 AzureOre.Grant/TrySpend 也是反射读写同一个字段。
+    /// 典型：某个 mod 的资源组件 —— 资源计数就写在它的 _amount 上，UI 那个数字就是它，
+    /// 另一个 mod 的资源组件也是反射读写同一个字段。
     /// 这类对象由地图脚本生成、不在塔的还原链里，之前读了档就只剩地图默认值。
     /// 这里按"层级路径 + 类型"归档它们的标量字段，读档后按路径写回去。
     /// </summary>
@@ -23,7 +23,7 @@ namespace LevelSaveMod.Core
             public string TypeName;
             public ValueSnap Fields;
             /// <summary>记这一帧所在的屏幕世界坐标：路径对不上时用它按「同类型 + 位置最近」回接。
-            /// （实测月光族那几座塔抓的时候路径是 Cannon(Clone) 这种树根，读档后塔被重建、层级改名，路径必然落空）</summary>
+            /// （实测某个 mod 的几座塔抓的时候路径是 Cannon(Clone) 这种树根，读档后塔被重建、层级改名，路径必然落空）</summary>
             public float X;
             public float Y;
         }

@@ -95,7 +95,7 @@ namespace LevelSaveMod.Core
 
         internal static bool LoadCore(int slot)
         {
-            // 缺地图 mod 的档：F9 当没按（cris 要求「如果是 F9 那就无反应」）。
+            // 缺地图 mod 的档：F9 当没按（玩家要求「如果是 F9 那就无反应」）。
             // 这个集合在存档列表刷新时算好，窗口没开过时为空，不影响正常读档。
             if (UI.SlotWindow.IsSlotUnavailable(slot))
             {
@@ -136,7 +136,7 @@ namespace LevelSaveMod.Core
             //   以前允许，理由是"玩家可能想存下刚过关那一刻"，但实测代价是：这种快照读回来一定不一致——
             //   敌人已清场却按存档复原（敌人在场）、清场/无敌标记被写回（敌人无敌）、
             //   时间条特殊进度满格（全黄）、关卡状态却是刚开战前的准备态（能选塔、暂停）。
-            //   即"刚过关那一刻"本身不是一个可以继续玩的状态，存下来没有意义。cris 报的就是这条。
+            //   即"刚过关那一刻"本身不是一个可以继续玩的状态，存下来没有意义。玩家反馈的就是这条。
             // 结算画面（Win/Lose）允许存档，但它只记"这局打完了"：
             // 读回来不重建关卡内实体，直接显示结算画面（快照里 LevelOver=true 会走那条路）。
             if (ls.CurrentLevelState == LevelState.Win || ls.CurrentLevelState == LevelState.Lose)

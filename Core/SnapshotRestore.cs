@@ -11,7 +11,7 @@ namespace LevelSaveMod.Core
         {
             if (snap == null) return false;
             // 读档一律走"重载关卡 ⇒ 旧对象会被销毁"，所以复用原实例这条路在这里必然不安全：
-            // 在装了塔配置编辑器的实例上实测直接原生崩溃（Player.log: Crash!!!，无托管栈）。
+            // 在装了某个第三方 mod 的实例上实测直接原生崩溃（Player.log: Crash!!!，无托管栈）。
             DisableReuse = true;
 
             float oldScale = Time.timeScale;
@@ -772,7 +772,7 @@ namespace LevelSaveMod.Core
 
         /// <summary>
         /// 只有"太阳塔本体"才走特殊路径（它由关卡自己创建，MapTowerManager 建它会 NRE）。
-        /// 注意不能用 Contains：MiniSunTower 也含 "SunTower"，以前就是因为这个把迷你日光塔
+        /// 注意不能用 Contains：某种占位塔 也含 "SunTower"，以前就是因为这个把迷你日光塔
         /// 一并跳过了 —— 4 座塔读档后凭空消失，还不打一行日志。
         /// </summary>
         static bool IsSunTowerBody(string prefabName)
@@ -834,7 +834,7 @@ namespace LevelSaveMod.Core
                     continue;
                 }
 
-                // 同一格叠了多座同型塔时（灰白里程 8-1 的 NotMiniSunTower 就是两座重合），
+                // 同一格叠了多座同型塔时（有些 mod 的关卡里两座同型塔会重合），
                 // 位置认领只能认到其中一座；剩下那座如果再建一次，读档就会多出塔来。
                 // 这里把"位置+名字都对得上、只是已经被认领过"的活塔也算命中，直接共用，不再新建。
                 var twin = FindTwin(ts, pos);
@@ -1822,7 +1822,7 @@ namespace LevelSaveMod.Core
         /// `Towermap_Type[y, x] == string.Empty`，而 `Towermap_Type` 就是 `towermap_Name` 的别名
         /// （Class1.cs:17480 / 17717）。这张表是**运行时状态**，关卡载入时由 `Init` 按当时的塔填一次，
         /// 我们的快照里没有它 —— 读档后塔是我们自己摆的、表还停在那次 Init 的"空格"状态，
-        /// 于是"看起来已经有塔的格子"仍然可建（cris 报的"塔在视觉位置上可建在不可建造的瓦片上"）。
+        /// 于是"看起来已经有塔的格子"仍然可建（玩家反馈的"塔在视觉位置上可建在不可建造的瓦片上"）。
         /// 游戏自己有 <c>Init(Tower[])</c> 能从活塔整体重建，直接用它，别手工往数组里写。
         /// </summary>
         public static void RebuildTowerOccupancy(string tag)
@@ -3411,7 +3411,7 @@ namespace LevelSaveMod.Core
 
         /// <summary>
         /// 重载关卡时禁止"复用原实例"。跨关卡重载会把旧关卡的塔全部销毁，
-        /// 复用它等于拿一个正在被销毁的对象继续用 —— 实测在装了塔配置编辑器的实例上
+        /// 复用它等于拿一个正在被销毁的对象继续用 —— 实测在装了某个第三方 mod 的实例上
         /// 直接原生崩溃（Player.log 里 Crash!!!，无托管栈）。
         /// </summary>
         public static bool DisableReuse;
@@ -3679,7 +3679,7 @@ namespace LevelSaveMod.Core
         /// <summary>
         /// 能不能当"预制体来源"用。
         /// 关卡场景里的活实例不行 —— 拿它去池子 GetObject 会复制一只，原实例还留着，读档后同种敌人变两份。
-        /// 但 DontDestroyOnLoad 里的常驻预制体必须能用：CustomTowerMod 这类 mod 的敌人
+        /// 但 DontDestroyOnLoad 里的常驻预制体必须能用：某些 mod 的敌人
         /// 就是运行时 BuildPrefab + DontDestroyOnLoad 造出来的（精灵/碰撞/物理/数值全在里头），
         /// 一律按场景过滤会把它们也排除掉，读档就只能落到空壳重建、丢外观和数值。
         /// </summary>
@@ -3729,7 +3729,7 @@ namespace LevelSaveMod.Core
 
         static GameObject FindEnemyPrefab(string typeName, string dataName, string csharpType = null)
         {
-            // ① 先按"敌人组件类型名"精确找：灰白里程这类包里，同一种 enemyType（Hexagon）
+            // ① 先按"敌人组件类型名"精确找：某个大型 mod 的包里，同一种 enemyType（Hexagon）
             //    下有 LargeHexagon / NormalHexagon 多个变体，只按名字找会拿到错的那一个
             //    （实测存档里 3 只 LargeHexagon(360/440 血) 读档后变成 NormalHexagon(160 血)）。
             if (!string.IsNullOrEmpty(csharpType))

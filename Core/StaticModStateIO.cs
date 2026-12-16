@@ -6,8 +6,8 @@ namespace LevelSaveMod.Core
 {
     /// <summary>
     /// mod 的**静态**标量状态。以前完全没管，于是一类值悄悄丢掉了：
-    /// MapPack 的 AzureMineRuntime 是静态类，天蓝矿数量就在 static _amount 上，
-    /// UI 那个「天蓝矿 N」的数字就是它，读档后地图脚本 Reset() 会把它打回目标值。
+    /// 某个 mod 的资源组件 是静态类，资源计数就在 static _amount 上，
+    /// UI 那个「资源 N」的数字就是它，读档后地图脚本 Reset() 会把它打回目标值。
     /// 这里把 mod 程序集里所有静态 int/float/bool/枚举字段按「类型|字段」归档，读档后写回。
     /// 只碰 mod 程序集：Assembly-CSharp、Unity、BepInEx、Harmony、Newtonsoft、I2、DG、Mono 一律跳过。
     /// </summary>
@@ -252,7 +252,7 @@ namespace LevelSaveMod.Core
                 }
                 catch { miss++; }
             }
-            // 静态资源类（天蓝矿这种）自己带 UpdateHud，写完值要让它把 UI 重新算一遍
+            // 静态资源类（资源计数这种）自己带 UpdateHud，写完值要让它把 UI 重新算一遍
             int hud = 0;
             foreach (var t in cache.Values)
             {

@@ -28,7 +28,7 @@ namespace LevelSaveMod.Core
     ///
     /// 四级策略（逐级降级，每级单独计数，日志可诊断）：
     ///   ① factory  —— 显式工厂。mod 作者（或我们自己）主动注册的创建函数，最准。
-    ///   ② stablekey—— 稳定身份键回找（asset + 类型 + 语义ID）。MOKON-GUI 的反面：不靠名字。
+    ///   ② stablekey—— 稳定身份键回找（asset + 类型 + 语义ID）。稳定键的反面：不靠名字。
     ///   ③ shape    —— 按"组件类型集合"匹配已加载资产，形状相同即认为是同一类模板。
     ///   ④ skeleton —— 骨架重建：只按类型清单 new GameObject + AddComponent，
     ///                 字段由后续 ApplyFields 全量写回。运行期对象走这条，**聊胜于无地丢**。

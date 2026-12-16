@@ -7,7 +7,7 @@ namespace LevelSaveMod.Core
 {
     /// <summary>
     /// 存别的 mod「挂在塔上但不挂在 Tower 组件上」的自定义数据。
-    /// 塔配置编辑器把每座塔的 升级历史 / 冷却 / 范围 放在 塔自定义数据类 里，
+    /// 某个第三方 mod 把每座塔的 升级历史 / 冷却 / 范围 放在 某个自定义数据类 里，
     /// 由它自己的静态缓存以 Tower 为键托管 —— 顺着 Tower 的字段是找不到的，实例 ID 跨关卡也会失配。
     /// 所以这里按「预制体名 + 世界位置」存，读档后再用对方提供的
     /// 塔自定义数据恢复类.恢复塔自定义数据(Tower, 数据) 挂回去。
@@ -102,7 +102,7 @@ namespace LevelSaveMod.Core
                     var vs = CaptureWhitelisted(data);
                     if (vs == null || vs.Items.Count == 0) continue;
                     var p = t.transform.position;
-                    // 隐藏克隆（塔配置编辑器把太阳塔预制体实例化到 (9999,9999) 当模板）不存：
+                    // 隐藏克隆（某个第三方 mod 把太阳塔预制体实例化到 (9999,9999) 当模板）不存：
                     // 那是运行期产物，读档后必然换实例，存下来只会变成"找不到塔"的噪声。
                     if (Mathf.Abs(p.x) > 1000f || Mathf.Abs(p.y) > 1000f) { hidden++; continue; }
                     snap.ModTowerData.Add(new ModTowerDataSnap

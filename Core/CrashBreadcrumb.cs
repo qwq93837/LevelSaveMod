@@ -52,7 +52,7 @@ namespace LevelSaveMod.Core
 
     /// <summary>
     /// 把面包屑伸进别的 mod 里：按类型名子串找已加载程序集里的类型，给它们的 OnDestroy/Start/Update 挂前后缀。
-    /// 目标是塔配置编辑器（77MB，自己一套策略对象 + 跨场景协程宿主），崩溃前最后进去的是谁就能看到了。
+    /// 目标是某个第三方 mod（77MB，自己一套策略对象 + 跨场景协程宿主），崩溃前最后进去的是谁就能看到了。
     /// </summary>
     internal static class ExternalCrumbs
     {

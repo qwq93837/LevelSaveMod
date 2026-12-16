@@ -125,7 +125,7 @@ namespace LevelSaveMod.Core
             if (g == null) return;
             string chap = g.levelChapterNameText;
             if (string.IsNullOrEmpty(chap)) return;
-            // 组的关卡为空**不能**当成"这一章没了"：灰白里程的 R / RY / SP 组里就没有 levelDatas
+            // 组的关卡为空**不能**当成"这一章没了"：有些 mod 的组里就没有 levelDatas
             // （关卡走别的路子），以前这里直接 return，结果装了 mod 也报「提供 Level R 的 mod 没装」。
             // 只要这一章的组还在内存里，就说明提供它的 mod 还在 —— 算 live，只是不往目录里加条目。
             _liveChapters.Add(chap);
@@ -182,8 +182,8 @@ namespace LevelSaveMod.Core
             if (UnityEngine.Time.realtimeSinceStartup < _nextTry) return;
             _nextTry = UnityEngine.Time.realtimeSinceStartup + 8f;
             // 章节集合只有选关地图里有意义，关卡内抓也拿不到新东西 —— 省掉这一次遍历。
-            // （原先这里写着"关卡内抓会原生崩"，是错的：A/B 实验证明崩溃来自塔配置编辑器.dll 同装，
-            //   见 文档/已知缺口.md「塔配置编辑器同时装」一条。）
+            // （原先这里写着"关卡内抓会原生崩"，是错的：A/B 实验证明崩溃来自某个第三方 mod 同装，
+            //   属于 mod 互相干扰。）
             if (SlotLoader.InLevel) return;
             Capture();
         }
@@ -220,7 +220,7 @@ namespace LevelSaveMod.Core
         /// <summary>拼一句人能看懂的原因：**先点名 mod 文件**（对任意地图 mod 都管用），再说这一关没了。</summary>
         static string Tail(string _, string chap, string what, SlotMeta m, Chap c, bool chapterGone)
         {
-            // ① .mapmod 来源点名（最准，但只对 MapMod 那种格式有效）
+            // ① .mapmod 来源点名（最准，但只对 地图 mod 那种格式有效）
             string mod = c != null ? ProviderOf(c, m) : null;
             if (!string.IsNullOrEmpty(mod))
             {

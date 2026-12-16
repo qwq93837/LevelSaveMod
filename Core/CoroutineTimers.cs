@@ -642,7 +642,7 @@ namespace LevelSaveMod.Core
         {
             if (!CoroutineTimers.Enabled || __instance == null || routine == null) return true;
             // 只包塔/敌身上的协程。包管理器（GameManager/CoroutineManager）的加载/卸载协程会改动
-            // 引擎侧的执行时机，实测在装了塔配置编辑器的实例里直接把游戏带崩。我们本来也只接管塔/敌。
+            // 引擎侧的执行时机，实测在装了某个第三方 mod 的实例里直接把游戏带崩。我们本来也只接管塔/敌。
             if (!(__instance is Tower) && !(__instance is Enemy)) return true;
             var rt = routine.GetType();
             // 自己的协程一律不包：揭幕/读档这些流程协程被包一层之后，任何异常都会被包装层吞掉，

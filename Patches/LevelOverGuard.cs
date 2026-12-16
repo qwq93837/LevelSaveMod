@@ -15,7 +15,7 @@ namespace LevelSaveMod.Patches
         {
             // ★ 关卡一结束就必须放开剧情卡片压制：胜利流程里 LevelEventManager.AfterLevelInfo()
             //   要弹"通关"信息面板，被我们拦住的话 UnloadLevelIE 会一直等下去 ——
-            //   表现就是"过关后不切出去"，只剩放大的镜头（真机复现过，cris 报的就是这条）。
+            //   表现就是"过关后不切出去"，只剩放大的镜头（真机复现过，玩家反馈的就是这条）。
             LevelSaveMod.Core.SnapshotRestore.ReleaseInfoSuppression("关卡结束");
             return !SlotLoader.SuppressLevelOver;
         }

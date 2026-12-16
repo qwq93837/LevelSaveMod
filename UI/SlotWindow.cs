@@ -93,7 +93,7 @@ namespace LevelSaveMod.UI
         TextMeshProUGUI _confirmText;
         HoverGrow _confirmCancelFx, _confirmOkFx;
         Button _btnDelete, _btnSave, _btnEnter, _btnNew;
-        // ---- 缺地图 mod 的档：灰掉、不可选、不可进（cris 要求）----
+        // ---- 缺地图 mod 的档：灰掉、不可选、不可进（玩家要求）----
         TextMeshProUGUI _missingTip;                       // 单行红字（做成按钮：悬停出描边＋放大，点开详情弹窗）
         GameObject _missChip, _missHover, _missBox;
         RectTransform _missHoverPanel, _missBoxPanel, _winRect;
@@ -1879,7 +1879,7 @@ namespace LevelSaveMod.UI
             int mi = (i < _views.Count && _views[i] != null) ? _views[i].Meta : -1;
             if (mi >= 0 && !RowAvailable(mi))
             {
-                // 缺地图 mod：整行压暗、字变灰，不当选中也不算悬停（cris：不要预选和选择特效）
+                // 缺地图 mod：整行压暗、字变灰，不当选中也不算悬停（玩家：不要预选和选择特效）
                 var im0 = row.GetComponent<Image>();
                 if (im0 != null) im0.color = ColRowMissing;
                 var fx0 = row.GetComponent<RowFx>();
@@ -2986,7 +2986,7 @@ namespace LevelSaveMod.UI
             string overlap = "没检查";
             if (i._missChip != null && i._missChip.activeSelf && i._missingTip != null)
             {
-                // 压字检查：红字矩形和同层其它可见元素有没有相交（cris 报过两次排版叠字，这里直接量）
+                // 压字检查：红字矩形和同层其它可见元素有没有相交（玩家反馈过两次排版叠字，这里直接量）
                 try
                 {
                     var trt = i._missingTip.rectTransform;

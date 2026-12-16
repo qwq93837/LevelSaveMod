@@ -125,7 +125,7 @@ namespace LevelSaveMod.Core
         }
 
         /// <summary>
-        /// 面板级可见性：只记"有没有图形组件"会漏掉纯容器（灰白里程的图鉴就是
+        /// 面板级可见性：只记"有没有图形组件"会漏掉纯容器（某个 mod 的图鉴就是
         /// DescribePanel 这个容器本身，没有任何 Image/TMP），于是存档时它是开着的，
         /// 读档后却回不来。这里把所有 Canvas 下的 RectTransform 的 activeSelf 全记一遍。
         /// </summary>
@@ -148,7 +148,7 @@ namespace LevelSaveMod.Core
         /// <summary>
         /// 悬停提示（DescribePanel）是"鼠标此刻指着谁"的瞬时状态，不是存档状态。
         /// 存档时它开着，读档后 useDescribePanel 是 false ⇒ Update 里"还指不指着"那段根本不跑，
-        /// 于是它一直僵在屏幕中间（cris 遇到一次：中间挂着「水晶矿 / 以一倍速进行游戏」）。
+        /// 于是它一直僵在屏幕中间（玩家遇到一次：中间挂着「水晶矿 / 以一倍速进行游戏」）。
         /// 所以这棵子树既不记也不还原，并在读档末尾强制收起来。
         /// </summary>
         internal static Transform DescribeRoot()

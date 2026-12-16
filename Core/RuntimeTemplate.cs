@@ -71,7 +71,7 @@ namespace LevelSaveMod.Core
                 root = new GameObject(CleanName(snap.PrefabName));
                 root.transform.SetParent(Holder().transform, false);
                 // ★ 先建成 inactive：AddComponent 会**立刻**跑 Awake，而 mod 塔的 Awake
-                //   （实测 CustomTowerMod 的 Tower.Awake / FrostNovaTower.Awake）会直接读组件与数据，
+                //   （实测 某个塔 mod 的塔初始化方法）会直接读组件与数据，
                 //   空壳状态就是每建一座刷一条 NullReferenceException。填完字段再激活（见下面）。
                 root.SetActive(false);
                 AddComponents(root, snap.Components, snap.EngineTypes, ref missing);

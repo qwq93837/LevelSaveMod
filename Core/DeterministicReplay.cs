@@ -43,7 +43,7 @@ namespace LevelSaveMod.Core
             if (Mode >= 1)
             {
                 if (IsModLevel() && !ForceOnModLevels)
-                    ModLog.I("[定步长] 自定义地图（MapMod）⇒ 不接管 deltaTime（兼容优先；Advanced/DeterministicOnModMaps 可强制）");
+                    ModLog.I("[定步长] 自定义地图 ⇒ 不接管 deltaTime（兼容优先；Advanced/DeterministicOnModMaps 可强制）");
                 else _enabled = true;
             }
             // ★ 把"游戏秒"也量化到物理步长网格：读档到接管之间那几十帧是按真实帧长跑的，

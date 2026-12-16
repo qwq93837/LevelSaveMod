@@ -6,7 +6,7 @@ using UnityEngine;
 namespace LevelSaveMod.Core
 {
     /// <summary>
-    /// 挂在管理器上的 mod 组件（实测灰白里程把 HighPlatformDeferredRefresh 挂在
+    /// 挂在管理器上的 mod 组件（实测某个大型 mod 把 某个组件 挂在
     /// Managers/MapManager/MapTowerManager 上）。它们不随任何塔/敌人/子弹走，
     /// 归档里没有它们 ⇒ 读档后"塔行为对、管理器旁表丢"，于是出现只在该 mod 里才有的怪现象。
     /// 这里只抓 mod 程序集里的组件，字段照 UniversalSerializer 走，路径按层级名对回去。

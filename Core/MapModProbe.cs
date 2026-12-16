@@ -9,9 +9,9 @@ namespace LevelSaveMod.Core
     /// <summary>
     /// 这张档的关卡是哪张 .mapmod 提供的、那张 mod 现在还在不在。
     ///
-    /// 只认「存档那一刻亲眼看见的事实」：存档时问一次 MapMod 这张地图是不是它造的，把 .mapmod 文件名写进 meta；
+    /// 只认「存档那一刻亲眼看见的事实」：存档时问一次 地图 mod 这张地图是不是它造的，把 .mapmod 文件名写进 meta；
     /// 之后列表/读档只比对这个文件还在不在。**不再用"关卡组解析不出来"去猜缺 mod** ——
-    /// 选关界面里没进过的章节根本没加载，解析不到是常态，猜就会把 SC-7 这种纯原版档标成坏档（cris 2026-11-22 报的就是这个）。
+    /// 选关界面里没进过的章节根本没加载，解析不到是常态，猜就会把 SC-7 这种纯原版档标成坏档（玩家 2026-11-22 反馈的就是这个）。
     /// </summary>
     internal static class MapModProbe
     {
@@ -43,10 +43,10 @@ namespace LevelSaveMod.Core
             catch { }
         }
 
-        /// <summary>MapMod 本体在不在（读 .mapmod 的那个插件）。</summary>
+        /// <summary>地图 mod 本体在不在（读 .mapmod 的那个插件）。</summary>
         internal static bool LoaderPresent { get { Look(); return _loader != null; } }
 
-        /// <summary>MapMod 插件目录（.mapmod 就放在它旁边）。</summary>
+        /// <summary>地图 mod 插件目录（.mapmod 就放在它旁边）。</summary>
         static string PluginsDir()
         {
             Look();
@@ -68,7 +68,7 @@ namespace LevelSaveMod.Core
             return null;
         }
 
-        /// <summary>插件目录里现有的 .mapmod 文件名（MapMod 自己只读第一张，所以这里照实列出全部）。</summary>
+        /// <summary>插件目录里现有的 .mapmod 文件名（地图 mod 自己只读第一张，所以这里照实列出全部）。</summary>
         internal static List<string> Files()
         {
             var list = new List<string>();
@@ -141,7 +141,7 @@ namespace LevelSaveMod.Core
             catch { return false; }
         }
 
-        /// <summary>这个关卡组是哪张 .mapmod 造的吗？是就返回文件名（MapMod 自己只读第一张），原版返回空。
+        /// <summary>这个关卡组是哪张 .mapmod 造的吗？是就返回文件名（地图 mod 自己只读第一张），原版返回空。
         /// 抓目录时用它把「哪一章哪一关 → 哪张 mod」记下来，以后那张 mod 没了就能点名。</summary>
         internal static string ProviderOfGroup(LevelDataGroup_SO g)
         {

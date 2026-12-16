@@ -307,7 +307,7 @@ namespace LevelSaveMod.Core
         }
 
         /// <summary>
-        /// 轮询 "mod 包系统就绪了没"：试一次 MapMod.CustomLevelLoader.SelectMapMod，False 就让驱动下一帧再试
+        /// 轮询 "mod 包系统就绪了没"：试一次 地图 mod 的关卡加载器，False 就让驱动下一帧再试
         /// （驱动自带"返回 false = 未就绪，0.5 秒后重试"）。用它替代"盲等 55 秒"。
         /// </summary>
         static bool WaitMapModReady(JObject st)
@@ -1195,7 +1195,7 @@ case "无敌":   return GodMode(st);
         }
 
         /// <summary>
-        /// 给场上某座塔真的执行一次升级节点（走塔配置编辑器的 工具类.辅助类.执行节点升级），
+        /// 给场上某座塔真的执行一次升级节点（走某个第三方 mod 的升级节点方法），
         /// 用来造出「非空的升级历史 / 节点历史等级」样本，再验证存读档能不能带回来。
         /// 参数：序号（第几座塔，默认 0）/ 名（预制体名）/ 节点（节点ID，不给就取节点字典第一个键）。
         /// </summary>
@@ -1509,7 +1509,7 @@ case "无敌":   return GodMode(st);
             return true;
         }
 
-        // mod 关卡组的资源名与显示名都是空的（MTD.world / 灰白里程 都是这样），
+        // mod 关卡组的资源名与显示名都是空的（某些 mod 关卡都是这样），
         // 没法用名字定位；按关卡预制体名（1-1 / TestDemo(1-A) 这种）挑，进组内对应的那一关。
         /// <summary>把内存里每个关卡组的名字/章节/关卡（预制体名+资源名）逐条打出来 —— 挑「进关卡序」要用的预制体名。</summary>
         static bool ListGroupsDetailed()
@@ -2279,7 +2279,7 @@ case "无敌":   return GodMode(st);
 
 
         // 走系统级真按键（keybd_event）：游戏里有些热键读的是 Input.GetKeyDown，不认 KeyBoardEventHander 总线，
-        // 例如月光塔的 E（切换月相）。先抢前台再按下，否则键会打进别的窗口。
+        // 例如某座塔的 E（切换月相）。先抢前台再按下，否则键会打进别的窗口。
         [System.Runtime.InteropServices.DllImport("user32.dll")] static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, System.UIntPtr dwExtraInfo);
         [System.Runtime.InteropServices.DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
         [System.Runtime.InteropServices.DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);
@@ -2704,7 +2704,7 @@ case "无敌":   return GodMode(st);
         static float _lastFastLog;
 
         // 立刻刷怪：不等时钟走到刷怪点，直接借原版 EnemySpawnpoint.SpawnEnemy 出怪。
-        // 预制体优先问 MapMod.EnemyPrefabCache（mod 关卡用它解析名字），退路才是工程里的 Enemy 原型。
+        // 预制体优先问 地图 mod 的预制体缓存（mod 关卡用它解析名字），退路才是工程里的 Enemy 原型。
         static bool SpawnEnemiesNow(JObject st)
         {
             string name = S(st, "名");
@@ -3306,7 +3306,7 @@ case "无敌":   return GodMode(st);
                 catch { }
             }
             // 第二轮：按几何尺寸认"模态遮罩" —— 铺满大半屏的活动 UI，无论叫什么名字都收掉。
-            // 名字匹配太脆（灰白里程的图鉴叫 DescribePanel/EventInfo，换个 mod 又叫别的）。
+            // 名字匹配太脆（某个 mod 的图鉴组件，换个 mod 又叫别的）。
             int byGeometry = 0;
             foreach (var mb in Resources.FindObjectsOfTypeAll<MonoBehaviour>())
             {
@@ -3367,7 +3367,7 @@ case "无敌":   return GodMode(st);
             return true;
         }
 
-        // 逐只列敌：mod 的特殊敌人（灰白里程的"芒果形"等）是不是真的在场上、类型对不对，
+        // 逐只列敌：mod 的特殊敌人（某个大型 mod 的"某种敌人"等）是不是真的在场上、类型对不对，
         // 读档前后各列一次就能对上。
         static bool ListEnemiesNow(JObject st)
         {
@@ -3401,7 +3401,7 @@ case "无敌":   return GodMode(st);
             return true;
         }
 
-        // 按组件类型名硬造一只 mod 敌人（芒果形）。mod 自己的注册链断了也能造出来，
+        // 按组件类型名硬造一只 mod 敌人（某种敌人）。mod 自己的注册链断了也能造出来，
         // 目的只有一个：确认这种"预制体拿不到"的敌人到底能不能进存档、能不能读回来。
         static bool SpawnModEnemyByType(JObject st)
         {
@@ -3450,7 +3450,7 @@ case "无敌":   return GodMode(st);
         }
 
         // 列出内存里所有敌人数值资产（enemyData）的名字 —— mod 注册自己的敌人时要按名字找
-        // 原版数值资产当模板（日志：找不到 NormalSquare 的数值资产，芒果形 Normal 无法注册）。
+        // 原版数值资产当模板（日志：找不到 NormalSquare 的数值资产，某种敌人 Normal 无法注册）。
         static bool DumpEnemyDataAssets(JObject st)
         {
             string kw = S(st, "关键词");
@@ -3477,7 +3477,7 @@ case "无敌":   return GodMode(st);
             return true;
         }
 
-        // 扫内存里所有关卡数据的敌人表：mod 的特殊敌人（芒果形）到底挂在哪些关、叫什么名字。
+        // 扫内存里所有关卡数据的敌人表：mod 的特殊敌人（某种敌人）到底挂在哪些关、叫什么名字。
         // 靠它决定"该进哪一关去验证"，而不是瞎试。
         static bool DumpLevelEnemyTables(JObject st)
         {
@@ -3638,7 +3638,7 @@ case "无敌":   return GodMode(st);
                    + " 倍率=" + mul.ToString("0.00") + " 上限=" + top.ToString("0.00");
         }
 
-        // 敌人带着哪个数据资源（名字/类型/血上限/说明）—— mod 特殊敌人（"芒果形"这类）
+        // 敌人带着哪个数据资源（名字/类型/血上限/说明）—— mod 特殊敌人（"某种敌人"这类）
         // 的真身全在这里，类型名对了数据错了同样不算还原。
         static string SpriteOf(Enemy e)
         {
@@ -3835,13 +3835,13 @@ case "无敌":   return GodMode(st);
                     sb.AppendLine();
                 }
             }
-            // 场景里所有"像资源/矿"的组件：mod 的新资源值往往挂在这些东西身上（天蓝矿 _amount、橙矿存量…）
+            // 场景里所有"像资源/矿"的组件：mod 的新资源值往往挂在这些东西身上（某个 mod 的 _amount 等字段…）
             var seen = new HashSet<int>();
             foreach (var mb in UnityEngine.Object.FindObjectsOfType<MonoBehaviour>())
             {
                 if (mb == null) continue;
                 var tn = mb.GetType().Name;
-                if (!Is资源名(tn) && !(mb.GetType().Namespace != null && mb.GetType().Namespace.Contains("SilverWhite"))) continue;
+                if (!Is资源名(tn) && !(mb.GetType().Namespace != null && mb.GetType().Namespace.Length > 0 && !mb.GetType().Namespace.StartsWith("Assembly-CSharp"))) continue;
                 if (!seen.Add(mb.GetInstanceID())) continue;
                 var line = new StringBuilder();
                 line.Append("    [场景] ").Append(tn).Append(" @").Append(DescribePath(mb.transform)).Append(" : ");
@@ -3857,7 +3857,7 @@ case "无敌":   return GodMode(st);
         }
 
         // 自检用的静态状态：用来证明"mod 静态标量 + 静态集合/字典"这条通道本身是通的，
-        // 而不是靠天蓝矿一个具体字段碰巧对上。
+        // 而不是靠某个具体字段碰巧对上。
         static class ProbeStaticState
         {
             public static int Counter = 1;
@@ -4598,7 +4598,7 @@ case "无敌":   return GodMode(st);
             return true;
         }
 
-        // 悬停提示：把 DescribePanel 弄成 cris 遇到的那种"僵着的悬停提示"（面板开着、文字有内容、useDescribePanel=false），
+        // 悬停提示：把悬停面板弄成 玩家遇到的那种"僵着的悬停提示"（面板开着、文字有内容、useDescribePanel=false），
         // 用来验证「存档里带着它 → 读档后必须被收起」。
         static bool FakeHoverTip(Newtonsoft.Json.Linq.JObject st)
         {

@@ -5,7 +5,7 @@ namespace LevelSaveMod
 {
     /// <summary>
     /// 读档完成事件：塔/敌/子弹字段全部恢复完、揭幕之前触发一次。
-    /// 给别的 mod 用（例如塔配置编辑器）：它们写进 TowerData_SO 的值会被我们还原字段盖掉，
+    /// 给别的 mod 用：它们写进 TowerData_SO 的值会被我们还原字段盖掉，
     /// 订阅这里重放一次即可，不用去抢 Harmony 的补丁顺序。
     /// 用法：LevelSaveMod.读档事件.读档完成 += () => { 重新应用配置(); };
     /// </summary>

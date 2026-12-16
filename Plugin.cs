@@ -129,7 +129,7 @@ namespace LevelSaveMod
             var stWarm = Config.Bind("Advanced", "SelfTestWarmupSeconds", 22f, "自动自测进关后热身多少秒（等敌人上场）");
             var stBetween = Config.Bind("Advanced", "SelfTestBetweenSeconds", 45f, "自动自测两轮之间隔多少秒");
             var reloadCooldown = Config.Bind("Advanced", "ReloadCooldownSeconds", 0.8f,
-                "退关之后隔多少秒才重新载入关卡。某些 mod（例如塔配置编辑器）在关卡刚卸载、场景还在异步切换时就重载会原生崩溃，留一点空档就没事。");
+                "退关之后隔多少秒才重新载入关卡。某些 mod 在关卡刚卸载、场景还在异步切换时就重载会原生崩溃，留一点空档就没事。");
             // 黑幕期间丢掉一次性音效（塔升级/建造音）。读档是重建，游戏会在全黑时补播这些音效。
         var curtainSfx = Config.Bind("Advanced", "CurtainMuteEffects", true,
             "读档遮黑期间丢掉一次性音效（塔升级/建造的声音），幕布撤掉后恢复");
@@ -164,16 +164,16 @@ namespace LevelSaveMod
             ModLog.Always("[版本] " + VersionFull + "（对外版本 " + Version + "；+gitN 是内部构建号，玩家看不到）");
             ModLog.I("[高级] 超时 " + enterTimeout.Value + "s/" + mapKick.Value + "s · 界面节点 " + uiNodes.Value
                 + " · 静态字段 " + staticFields.Value + " · 场景快照 " + sceneSnaps.Value);
-            RestoreModStatics = Config.Bind("Restore", "RestoreModStatics", true, "还原 mod 程序集的静态标量与静态集合（天蓝矿数量就属于这类）。诊断时可关");
+            RestoreModStatics = Config.Bind("Restore", "RestoreModStatics", true, "还原 mod 程序集的静态标量与静态集合（mod 自己的资源计数就属于这类）。诊断时可关");
         RestoreDelayFrames = Config.Bind("Restore", "RestoreDelayFrames", 0, "关卡就绪后先空等几帧再开始还原（0=立即）。某些 mod 在关卡刚载入的几帧里被造塔会原生崩溃，可以调大");
             LevelSaveMod.Core.DeterministicReplay.Mode = Config.Bind("Advanced", "DeterministicReplay", 0, "定步长：0=关（默认），1=读档后自动接管 Time.deltaTime，2=一直开。接管后 deltaTime 恒为 1/fixedDeltaTime，长期逐位复现；代价是帧率与真实时间解耦（60fps 渲染时约 1.2 倍速），并且会改变刷怪节奏的观感").Value;
             LevelSaveMod.Patches.DeterministicSpawnClock.Enabled = Config.Bind("Advanced", "DeterministicSpawnClock", false, "刷怪定序：把 waveCooldown 换成绝对游戏时刻表（读档后刷怪时刻可复现）。默认关 —— 它会改变第一波的时间点，先在默认关闭状态确认原版刷怪无回归").Value;
-            LevelSaveMod.Core.DeterministicReplay.ForceOnModLevels = Config.Bind("Advanced", "DeterministicOnModMaps", false, "在自定义地图（MapMod）上也接管 deltaTime 与刷怪时钟。默认关：模组地图按真实帧长写脚本较多，接管会放大速度差").Value;
+            LevelSaveMod.Core.DeterministicReplay.ForceOnModLevels = Config.Bind("Advanced", "DeterministicOnModMaps", false, "在自定义地图上也接管 deltaTime 与刷怪时钟。默认关：模组地图按真实帧长写脚本较多，接管会放大速度差").Value;
             LevelSaveMod.Core.SaveSlot.CaptureThumbEnabled = Config.Bind("Capture", "Thumbnail", true, "存档后拍缩略图（关掉可排查与重型模组共存时的原生崩溃）").Value;
             LoadSettlementSave = Config.Bind("Advanced", "LoadSettlementSave", false, "允许加载结算画面存的档（只恢复结算态、不重建关卡实体；默认关：那种档没有可继续的局面）");
             AutoDiag = Config.Bind("DebugDriver", "AutoDiag", true,
                 "读档结束后自动打一份「界面核对 + 点击核对」日志（面板屏幕坐标、铺满屏幕的射线目标）。试玩反馈 UI 点不动时用它。");
-            EarlyBuildTowers = Config.Bind("Restore", "EarlyBuildTowers", true, "揭幕前那次塔对账要不要补建缺的塔；某些 mod（塔配置编辑器）在关卡刚载入时被造塔会原生崩溃，可关掉只认领");
+            EarlyBuildTowers = Config.Bind("Restore", "EarlyBuildTowers", true, "揭幕前那次塔对账要不要补建缺的塔；某些 mod 在关卡刚载入时被造塔会原生崩溃，可关掉只认领");
             StopAfterPrepare = Config.Bind("Restore", "StopAfterPrepare", false, "诊断用：清场/登记等准备步骤做完就返回，后面的还原一概不做");
             SkipCamera = Config.Bind("Restore", "SkipCamera", false, "诊断用：不还原相机位置与锁定状态");
             SkipCoreState = Config.Bind("Restore", "SkipCoreState", false, "诊断用：不还原关卡管理器数值、场景对象绑定与相机");
@@ -200,7 +200,7 @@ namespace LevelSaveMod
             SkipStaticTypes = Config.Bind("Advanced", "SkipStaticTypes", "_93837_s_mod",
             "静态状态采集/回写的排除前缀（逗号分隔）。命中的类型整份跳过：不抓、也不写回。\n" +
             "给「持有 Harmony / MethodBase / Delegate / 场景对象」的 mod 用：这类静态本来就不该跟存档走。\n" +
-            "默认 _93837_s_mod（塔配置编辑器）。清空表示不排除任何类型。");
+            "默认 _93837_s_mod（某个 mod 的类型前缀）。清空表示不排除任何类型。");
         ShowEntryButton = Config.Bind("UI", "ShowEntryButton", false,
                 "关卡内右上角常驻「存档 F7」按钮（默认关）。开着会多一块 sortingOrder=30000 的 Canvas，" +
                 "和游戏 UI 叠在一起；关掉不影响存档，按 F7 照样打开存档窗口。");
